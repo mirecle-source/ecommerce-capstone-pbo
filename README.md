@@ -12,6 +12,7 @@ Proyek Capstone Pemrograman Berorientasi Objek (PBO) menggunakan Python 3.12. Ap
 - Validasi stok dan pengurangan stok setelah pembayaran berhasil.
 - Melihat riwayat pesanan.
 - Menyimpan dan memuat data menggunakan JSON.
+- Menghapus pelanggan yang belum memiliki riwayat pesanan.
 
 ## 2. Konsep PBO yang Diterapkan
 
