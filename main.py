@@ -93,13 +93,19 @@ def menu_produk(products: list[Product]) -> None:
             print("Pilihan tidak valid.")
 
 
-def menu_pelanggan(customers: list[Customer]) -> None:
+
+def menu_pelanggan(
+    customers: list[Customer],
+    orders: list[Order]
+) -> None:
     while True:
         print("\n--- PENGELOLAAN PELANGGAN ---")
         print("1. Lihat Daftar Pelanggan")
         print("2. Tambah Pelanggan Baru")
-        print("3. Kembali ke Menu Utama")
-        pilihan = input("Pilih menu (1-3): ").strip()
+        print("3. Hapus Pelanggan")
+        print("4. Kembali ke Menu Utama")
+
+        pilihan = input("Pilih menu (1-4): ").strip()
 
         if pilihan == "1":
             if not customers:
@@ -110,18 +116,64 @@ def menu_pelanggan(customers: list[Customer]) -> None:
 
         elif pilihan == "2":
             cid = input("ID Pelanggan (misal C003): ").strip()
+
             if any(c.customer_id == cid for c in customers):
                 print("Error: ID Pelanggan sudah terdaftar.")
                 continue
+
             nama = input("Nama Pelanggan: ").strip()
             email = input("Email Pelanggan: ").strip()
+
             customers.append(Customer(cid, nama, email))
             print(f"Pelanggan '{nama}' berhasil ditambahkan!")
 
         elif pilihan == "3":
+            if not customers:
+                print("Tidak ada pelanggan untuk dihapus.")
+                continue
+
+            print("\n--- HAPUS PELANGGAN ---")
+            for c in customers:
+                print(f"[{c.customer_id}] {c}")
+
+            cid = input("Masukkan ID pelanggan yang ingin dihapus: ").strip()
+
+            pelanggan = next(
+                (c for c in customers if c.customer_id == cid),
+                None
+            )
+
+            if not pelanggan:
+                print("Pelanggan tidak ditemukan.")
+                continue
+
+            memiliki_pesanan = any(
+                o.customer.customer_id == cid for o in orders
+            )
+
+            if memiliki_pesanan:
+                print(
+                    "Pelanggan tidak dapat dihapus karena "
+                    "memiliki riwayat pesanan."
+                )
+                continue
+
+            konfirmasi = input(
+                f"Yakin ingin menghapus {pelanggan.name}? (y/n): "
+            ).strip().lower()
+
+            if konfirmasi == "y":
+                customers.remove(pelanggan)
+                print("Pelanggan berhasil dihapus!")
+            else:
+                print("Penghapusan dibatalkan.")
+
+        elif pilihan == "4":
             break
+
         else:
             print("Pilihan tidak valid.")
+
 
 
 
@@ -228,7 +280,7 @@ def main() -> None:
         if pilihan == "1":
             menu_produk(products)
         elif pilihan == "2":
-            menu_pelanggan(customers)
+            menu_pelanggan(customers, orders)
         elif pilihan == "3":
             menu_pesanan(products, customers, orders)
         elif pilihan == "4":
